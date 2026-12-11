@@ -1,0 +1,42 @@
+name: MarvelQuiz
+
+options:
+  bundleIdPrefix: com.allanmg
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  MarvelQuiz:
+    type: application
+    platform: iOS
+    sources:
+      - MarvelQuiz
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.allanmg.marvelquiz
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Marvel Quiz
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  MarvelQuizTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - MarvelQuizTests
+    dependencies:
+      - target: MarvelQuiz
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+
+schemes:
+  MarvelQuiz:
+    build:
+      targets:
+        MarvelQuiz: all
+    test:
+      targets:
+        - MarvelQuizTests
