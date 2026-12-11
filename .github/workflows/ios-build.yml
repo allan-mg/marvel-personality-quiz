@@ -64,7 +64,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Run unit tests
+      - name: Run unit and UI tests
         run: |
           xcodebuild \
             -project MarvelQuiz.xcodeproj \
@@ -76,6 +76,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             test
 
+      - name: Export screenshots
+        if: always()
+        run: |
+          if [ -d TestResults.xcresult ]; then
+            mkdir -p Screenshots
+            xcrun xcresulttool export attachments \
+              --path TestResults.xcresult \
+              --output-path Screenshots
+          fi
+
       - name: Upload Xcode project
         uses: actions/upload-artifact@v4
         with:
@@ -84,6 +94,7 @@ jobs:
             MarvelQuiz.xcodeproj/
             MarvelQuiz/
             MarvelQuizTests/
+            MarvelQuizUITests/
             project.yml
             README.md
 
@@ -93,4 +104,12 @@ jobs:
         with:
           name: MarvelQuiz-Test-Results
           path: TestResults.xcresult/
+          if-no-files-found: warn
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MarvelQuiz-Screenshots
+          path: Screenshots/
           if-no-files-found: warn

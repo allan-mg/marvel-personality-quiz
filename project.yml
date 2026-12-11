@@ -32,6 +32,19 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: "5.0"
 
+  MarvelQuizUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - MarvelQuizUITests
+    dependencies:
+      - target: MarvelQuiz
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: MarvelQuiz
+
 schemes:
   MarvelQuiz:
     build:
@@ -40,3 +53,4 @@ schemes:
     test:
       targets:
         - MarvelQuizTests
+        - MarvelQuizUITests
